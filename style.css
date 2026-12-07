@@ -216,6 +216,7 @@ h3 {
     flex-shrink: 0;
     position: sticky;
     top: 0;
+    z-index: 1;
 }
 
 @media (max-width: 768px) {
@@ -298,5 +299,42 @@ h3 {
     right: 10px;
 }
 
+.gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+            "gallery-1 gallery-2"
+            "gallery-1 note";
+    gap: 30px;
+}
 
+@media (max-width: 1024px) {
+    .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
 
+    }
+}
+
+.photo-note {
+    grid-area: note;
+}
+
+.photo-big {
+    grid-area: gallery-1;
+}
+
+.photo-small {
+    grid-area: gallery-2;
+}
+
+.footer {
+    width: 100%;
+}
+
+.to-top {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+}
